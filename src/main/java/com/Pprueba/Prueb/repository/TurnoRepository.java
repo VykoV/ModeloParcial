@@ -1,0 +1,15 @@
+package com.Pprueba.Prueb.repository;
+
+import com.Pprueba.Prueb.model.Turno;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.time.LocalDate;
+import java.util.List;
+@Repository
+public interface TurnoRepository extends JpaRepository<Turno, Long> {
+
+    List<Turno> findByPacienteId(Long pacienteId);
+    boolean existsByTipoAndFecha(String tipo, LocalDate fecha);
+
+}
